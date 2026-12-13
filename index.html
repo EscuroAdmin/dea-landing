@@ -101,7 +101,8 @@
   .pp-match-arrow{ font-family:var(--mono); font-size:11px; color:var(--rust); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
   .pp-code-chip{ background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:18px 20px; }
   .pp-code-top{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  .pp-code-num{ font-family:var(--mono); font-weight:600; font-size:16px; color:var(--plum); }
+  .pp-code-num{ font-family:var(--mono); font-weight:600; font-size:16px; color:var(--plum); font-feature-settings:"zero" 1; font-variant-numeric:slashed-zero; }
+  .pp-ghost-code{ font-feature-settings:"zero" 1; font-variant-numeric:slashed-zero; }
   .pp-code-name{ font-size:14px; color:var(--ink-soft); }
   .pp-confidence{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
   .pp-confidence-bar{ flex:1; height:6px; border-radius:3px; background:var(--cream-dim); overflow:hidden; }
@@ -297,7 +298,7 @@
     <div>
       <div class="eyebrow">For BC fee-for-service physicians &amp; surgeons</div>
       <h1>Every note you write already has a code in it. <em>Déa</em> makes sure you bill for it.</h1>
-      <p class="hero-sub">Dictate your day the way you already think about it. Déa matches every billable moment to a code, shows you why, and never files anything without your say-so.</p>
+      <p class="hero-sub">Dictate your day the way you already think about it.<br>Déa matches every billable moment to a code and shows you why.<br>Nothing files without your say-so.</p>
 
       <form class="waitlist-form" id="waitlist-form" method="post" action="#waitlist-top">
         <input id="waitlist-top" type="email" name="email" placeholder="you@deamedical.ca" required aria-label="Email address">
@@ -350,16 +351,16 @@
     <span class="trust-strip-label">What Déa actually promises</span>
     <div class="trust-badges">
       <a class="trust-badge" href="#faq-a-1" onclick="openFaqAndScroll(event,'faq-a-1')">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        Local-first by default
-      </a>
-      <a class="trust-badge" href="#stats-band" onclick="openFaqAndScroll(event,'faq-a-2')">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        100% physician-reviewed
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        Secure, local-first by default
       </a>
       <a class="trust-badge" href="#faq-a-2" onclick="openFaqAndScroll(event,'faq-a-2')">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A8442A" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-        Nothing auto-submits
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Peace of mind, nothing auto-submits
+      </a>
+      <a class="trust-badge" href="#stats-band" onclick="openFaqAndScroll(event,'faq-a-2')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A8442A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Hours back every week
       </a>
     </div>
   </div>
@@ -368,8 +369,8 @@
 <section class="stats-band" id="stats-band">
   <div class="wrap stats-grid">
     <div class="reveal">
-      <div class="stat-num">7,698</div>
-      <div class="stat-label">Ontario and Alberta billing codes already verified, ready to turn on next</div>
+      <div class="stat-num">10,878</div>
+      <div class="stat-label">billing codes verified across BC, Ontario and Alberta</div>
     </div>
     <div class="reveal">
       <div class="stat-num">BC<span class="u">+</span></div>
@@ -491,8 +492,8 @@
       </div>
       <div class="cta-recap reveal" aria-hidden="true">
         <div class="cta-recap-item">
-          <div class="cta-recap-num">7,698</div>
-          <div class="cta-recap-label">Ontario and Alberta billing codes already verified, ready to turn on next</div>
+          <div class="cta-recap-num">10,878</div>
+          <div class="cta-recap-label">billing codes verified across BC, Ontario and Alberta</div>
         </div>
         <div class="cta-recap-item">
           <div class="cta-recap-num">BC<span class="u">+</span></div>
