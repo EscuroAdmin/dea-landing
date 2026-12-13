@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déa — Billing codes for BC physicians, done right</title>
+<meta name="description" content="Déa turns a day of clinical notes into clean, defensible billing codes for BC fee-for-service physicians and surgeons. Local-first, physician-reviewed, nothing auto-submits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#43284B; --plum-light:#5f3d6b; --cream:#FBF8F2; --cream-dim:#f2ecdf;
+    --rust:#A8442A; --rust-light:#c25a3d; --ink:#241521; --ink-soft:#5a4a57;
+    --line: rgba(36,21,33,0.12);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  @media (min-width:768px){ .wrap{padding:0 48px;} }
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px; position:sticky; top:0; z-index:40;
+    background:rgba(251,248,242,0.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  @media (min-width:768px){ nav{padding:22px 48px;} }
+  .logo{font-family:var(--serif); font-style:italic; font-weight:500; font-size:26px; color:var(--plum);}
+  .logo .dot{color:var(--rust);}
+  .nav-cta{
+    font-family:var(--sans); font-weight:600; font-size:14px; color:var(--cream);
+    background:var(--rust); padding:10px 20px; border-radius:100px; border:none;
+    cursor:pointer; min-height:44px; display:inline-flex; align-items:center;
+  }
+  .nav-cta:hover{background:var(--rust-light);}
+
+  .hero{ padding:64px 0 48px; position:relative; }
+  @media (min-width:900px){ .hero{ padding:96px 0 80px; } }
+  .hero-grid{ display:grid; gap:40px; align-items:center; }
+  @media (min-width:980px){ .hero-grid{ grid-template-columns:1.1fr 0.9fr; gap:64px; } }
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--rust); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--rust); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  h1{
+    font-family:var(--serif); font-weight:500; line-height:1.03;
+    font-size:clamp(2.6rem, 7vw, 4.6rem); color:var(--plum); letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic; color:var(--rust); font-weight:500;}
+  .hero-sub{ font-size:18px; line-height:1.6; color:var(--ink-soft); max-width:46ch; margin:22px 0 32px; }
+  @media (min-width:900px){ .hero-sub{font-size:19px;} }
+
+  .waitlist-form{ display:flex; flex-direction:column; gap:12px; max-width:440px; }
+  @media (min-width:560px){ .waitlist-form{ flex-direction:row; } }
+  .waitlist-form input{
+    flex:1; font-family:var(--sans); font-size:16px; padding:15px 18px;
+    border:1.5px solid var(--line); border-radius:10px; background:#fff; min-height:48px;
+    color:var(--ink);
+  }
+  .waitlist-form input:focus{outline:2px solid var(--rust); outline-offset:1px; border-color:var(--rust);}
+  .waitlist-form button{
+    font-family:var(--sans); font-weight:700; font-size:16px; color:var(--cream);
+    background:var(--plum); padding:15px 26px; border-radius:10px; border:none;
+    cursor:pointer; min-height:48px; white-space:nowrap;
+  }
+  .waitlist-form button:hover{background:var(--plum-light);}
+  .form-note{font-size:13px; color:var(--ink-soft); margin-top:12px;}
+  .form-note strong{color:var(--plum);}
+
+  .proof-row{ display:flex; align-items:center; gap:10px; margin-top:26px; font-size:14px; color:var(--ink-soft); flex-wrap:wrap; }
+  .avatar-row img{ display:block; width:140px; max-width:100%; height:auto; border-radius:10px; }
+
+  .hero-visual{ border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -20px rgba(67,40,75,0.45); }
+  .hero-visual img{ display:block; width:100%; height:auto; }
+
+  .stats-band{ background:var(--plum); color:var(--cream); padding:56px 0; }
+  .stats-grid{display:grid; grid-template-columns:1fr; gap:36px; text-align:left;}
+  @media (min-width:768px){ .stats-grid{grid-template-columns:repeat(3,1fr);} }
+  .stat-num{font-family:var(--serif); font-weight:500; font-size:clamp(2.6rem,5vw,3.6rem); color:var(--cream);}
+  .stat-num .u{color:#F2C28C; font-size:0.5em; vertical-align:super;}
+  .stat-label{font-size:15px; color:rgba(251,248,242,0.7); margin-top:8px; max-width:32ch;}
+
+  .section{padding:84px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .kicker{font-family:var(--mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:14px;}
+  h2{font-family:var(--serif); font-weight:500; font-size:clamp(2rem,4vw,2.8rem); color:var(--plum); line-height:1.1;}
+  .section-sub{font-size:17px; color:var(--ink-soft); margin-top:16px; max-width:52ch; line-height:1.6;}
+
+  .bento{ display:grid; grid-template-columns:1fr; gap:20px; }
+  @media (min-width:768px){
+    .bento{grid-template-columns:repeat(6,1fr); grid-auto-rows:minmax(180px,auto);}
+    .bento .b1{grid-column:span 4;}
+    .bento .b2{grid-column:span 2;}
+    .bento .b3{grid-column:span 2;}
+    .bento .b4{grid-column:span 4;}
+  }
+  .bento > div{
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px;
+    display:flex; flex-direction:column; justify-content:space-between; gap:18px;
+  }
+  .bento-icon{ width:44px; height:44px; border-radius:12px; overflow:hidden; }
+  .bento-icon img{ width:100%; height:100%; object-fit:cover; }
+  .bento h3{font-family:var(--serif); font-size:22px; font-weight:500; color:var(--plum); margin-bottom:10px;}
+  .bento p{font-size:15px; color:var(--ink-soft); line-height:1.6;}
+  .bento .tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--rust); margin-bottom:4px; display:inline-block;
+  }
+
+  .founder-note{ background:var(--cream-dim); padding:90px 0; }
+  blockquote{
+    font-family:var(--serif); font-style:italic; font-size:clamp(1.4rem,3vw,2rem);
+    color:var(--plum); line-height:1.45; max-width:780px;
+  }
+  .t-attrib{margin-top:28px; font-family:var(--sans); font-size:14px; color:var(--ink-soft); font-style:normal;}
+  .t-attrib strong{color:var(--plum); display:block; font-size:15px; margin-bottom:2px;}
+
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between; cursor:pointer;
+    font-family:var(--sans); font-weight:600; font-size:17px; color:var(--plum);
+    min-height:44px;
+  }
+  .faq-q .plus{font-family:var(--mono); font-size:20px; color:var(--rust); transition:transform 0.2s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.3s ease; font-size:15px; color:var(--ink-soft); line-height:1.6; }
+  .faq-item.open .faq-a{max-height:240px; padding-top:14px;}
+
+  .final-cta{ background:var(--rust); color:var(--cream); padding:90px 0; text-align:left; position:relative; overflow:hidden; }
+  .final-cta::after{
+    content:'déa'; position:absolute; right:-40px; bottom:-60px; font-family:var(--serif);
+    font-style:italic; font-size:280px; color:rgba(251,248,242,0.08); font-weight:500; pointer-events:none;
+  }
+  .final-cta h2{color:var(--cream); max-width:14ch;}
+  .final-cta .waitlist-form input{border:1.5px solid rgba(251,248,242,0.3); background:rgba(251,248,242,0.95);}
+  .final-cta .waitlist-form button{background:var(--plum);}
+  .final-cta .waitlist-form button:hover{background:var(--plum-light);}
+
+  footer{
+    padding:40px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft);
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
+  }
+  footer a{ text-decoration:underline; }
+
+  .reveal{animation:fadeUp 0.6s ease both;}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{animation:none;}
+    .eyebrow::before{animation:none;}
+  }
+
+  .confirm-overlay{
+    position:fixed; inset:0; background:rgba(36,21,33,0.6); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:24px;
+  }
+  .confirm-overlay.show{display:flex;}
+  .confirm-card{
+    background:var(--cream); border-radius:20px; padding:40px 32px; max-width:420px; width:100%;
+    text-align:center; position:relative;
+  }
+  .confirm-card h3{font-family:var(--serif); font-size:28px; color:var(--plum); margin-bottom:12px; font-style:italic;}
+  .confirm-card p{font-size:15px; color:var(--ink-soft); line-height:1.6; margin-bottom:22px;}
+  .confirm-close{
+    margin-top:8px; background:none; border:1.5px solid var(--line); border-radius:10px;
+    padding:12px 22px; font-family:var(--sans); font-weight:600; cursor:pointer; min-height:44px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">déa<span class="dot">.</span></div>
+  <button class="nav-cta" onclick="document.getElementById('waitlist-top').focus()">Join the waitlist</button>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">For BC fee-for-service physicians &amp; surgeons</div>
+      <h1>Stop leaving <em>billable work</em> on the table.</h1>
+      <p class="hero-sub">Déa turns a day of notes into clean, defensible billing codes — then catches the refusals before they cost you. Built local-first, physician-reviewed, no code ever auto-submitted.</p>
+
+      <form class="waitlist-form" id="waitlist-form">
+        <input id="waitlist-top" type="email" name="email" placeholder="you@clinic.ca" required aria-label="Email address">
+        <button type="submit">Request early access</button>
+      </form>
+      <div class="form-note"><strong>Early-access physicians</strong> get founding pricing locked for 24 months.</div>
+
+      <div class="proof-row">
+        <div class="avatar-row"><img src="/assets/avatar-row.png" alt="" width="140" height="93" loading="lazy"></div>
+        <span>Now welcoming BC surgeons and specialists to early access.</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <img src="/assets/hero-visual.png" alt="Illustration of a clinical note becoming billing codes" width="900" height="675">
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="reveal">
+      <div class="stat-num">0</div>
+      <div class="stat-label">patient-identifying data stored off-device by default</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">BC<span class="u">+</span></div>
+      <div class="stat-label">province-correct codes today, multi-jurisdiction on the roadmap</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">100<span class="u">%</span></div>
+      <div class="stat-label">of suggested codes reviewed by you before anything submits — nothing auto-files</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>One note in. Every code it's worth, out.</h2>
+      <p class="section-sub">Déa isn't a billing clerk replacement — it's the second set of eyes that catches what gets missed on a busy day.</p>
+    </div>
+    <div class="bento">
+      <div class="b1 reveal">
+        <div class="bento-icon"><img src="/assets/feature-note-to-codes.png" alt=""></div>
+        <div>
+          <div class="tag">Note → Codes</div>
+          <h3>Dictate, don't data-entry.</h3>
+          <p>Speak or type your day the way you already think about it. Déa matches every billable moment to the right code, with the matched phrase and a confidence score attached — never a silent guess.</p>
+        </div>
+      </div>
+      <div class="b2 reveal">
+        <div class="bento-icon"><img src="/assets/feature-audit-trail.png" alt=""></div>
+        <div>
+          <div class="tag">Audit trail</div>
+          <h3>Nothing auto-submits.</h3>
+          <p>Every code carries its rationale. You approve before anything goes out.</p>
+        </div>
+      </div>
+      <div class="b3 reveal">
+        <div class="bento-icon"><img src="/assets/feature-refusal-chasing.png" alt=""></div>
+        <div>
+          <div class="tag">Refusal chasing</div>
+          <h3>Rejections, tracked.</h3>
+          <p>A refused claim becomes a tracked task, not a lost one.</p>
+        </div>
+      </div>
+      <div class="b4 reveal">
+        <div class="bento-icon"><img src="/assets/feature-bc-correct.png" alt=""></div>
+        <div>
+          <div class="tag">Built for the clinic you actually have</div>
+          <h3>BC-correct today. Expanding deliberately.</h3>
+          <p>Déa ships province-by-province, with code sets and payer rules verified before they go live — not an AI guessing at a jurisdiction it's never been checked against. US billing-code support is on the roadmap, same verification standard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founder-note">
+  <div class="wrap reveal">
+    <blockquote>"I built Déa after watching how much billable work gets missed on a busy clinic day, not from carelessness, from volume. The goal isn't to replace a physician's judgment. It's to make sure nothing worth billing slips through because the day didn't have time to catch it."</blockquote>
+    <div class="t-attrib"><strong>Keyon Slowly</strong>Founder, Déa</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head reveal">
+      <div class="kicker">Before you join</div>
+      <h2>What physicians ask first.</h2>
+    </div>
+    <div id="faq">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Does patient data ever leave my device? <span class="plus">+</span></div>
+        <div class="faq-a">Not by default. Déa is local-first — the sync mode you choose determines what, if anything, touches our servers, and we'll always be explicit about which mode you're in.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Does it auto-submit claims? <span class="plus">+</span></div>
+        <div class="faq-a">Never. Every code is a suggestion with a confidence score and rationale — you review and submit.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What does early access cost? <span class="plus">+</span></div>
+        <div class="faq-a">Founding-cohort pricing locks for 24 months once you're off the waitlist. Exact pricing is confirmed when we reach out.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is this just for BC? <span class="plus">+</span></div>
+        <div class="faq-a">BC is where every code is verified today. Expansion to other provinces and the US follows the same verify-before-ship standard, not a blanket rollout.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Your next shift could already be billed correctly.</h2>
+      <p class="section-sub" style="color:rgba(251,248,242,0.85); margin-bottom:32px;">Join the waitlist — we're onboarding BC surgeons and specialists first.</p>
+      <form class="waitlist-form" id="waitlist-form-bottom">
+        <input type="email" name="email" placeholder="you@clinic.ca" required aria-label="Email address">
+        <button type="submit">Request early access</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; width:100%; align-items:center;">
+    <span>déa — Canadian medical billing, made clear.</span>
+    <a href="/assets">Brand assets</a>
+  </div>
+</footer>
+
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-card">
+    <h3>You're on the list.</h3>
+    <p>We'll be in touch before general availability. BC surgeons and specialists are first in line.</p>
+    <button class="confirm-close" onclick="document.getElementById('confirm-overlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script>
+  function mockSubmit(e){
+    e.preventDefault();
+    document.getElementById('confirm-overlay').classList.add('show');
+  }
+  document.getElementById('waitlist-form').addEventListener('submit', mockSubmit);
+  document.getElementById('waitlist-form-bottom').addEventListener('submit', mockSubmit);
+</script>
+
+</body>
+</html>
