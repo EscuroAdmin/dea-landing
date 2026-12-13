@@ -253,6 +253,28 @@
   .cta-recap-num .u{ color:#F2C28C; font-size:0.6em; vertical-align:super; }
   .cta-recap-label{ font-size:13px; color:rgba(251,248,242,0.78); line-height:1.5; }
 
+  /* Visual-richness pass (Dec 13, 2026) — two restrained, hand-built
+     illustrative moments to address "stale/mundane" feedback after the
+     structural audit. No new assets, same plum/cream/rust tokens.
+     1) An expansion-route diagram in the FAQ section-head, where the
+        sticky left column otherwise sits empty below the heading — turns
+        the BC → Ontario → Alberta copy (already live elsewhere) into an
+        actual visual instead of more prose.
+     2) A faint concentric-ring motif in the final CTA band, echoing the
+        hero's confidence bar / the "100%" reviewed stat, placed off to
+        one side so it textures the rust field without competing with
+        the form or the recap numbers. */
+  .route-diagram{ margin-top:36px; max-width:420px; }
+  .route-diagram svg{ display:block; width:100%; height:auto; }
+  .route-stops{ display:flex; justify-content:space-between; gap:14px; margin-top:14px; }
+  .route-stop{ flex:1; min-width:0; }
+  .route-stop-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--rust); margin-bottom:4px; }
+  .route-stop:not(:first-child) .route-stop-label{ color:var(--plum); opacity:0.8; }
+  .route-stop-sub{ font-size:12.5px; color:var(--ink-soft); line-height:1.4; }
+
+  .cta-ring{ position:absolute; top:-70px; left:-70px; width:260px; height:260px; pointer-events:none; z-index:0; opacity:0.55; }
+  @media (max-width:560px){ .cta-ring{ width:180px; height:180px; top:-50px; left:-50px; } }
+
   footer{
     padding:40px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft);
     display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
@@ -455,6 +477,29 @@
       <div class="section-head reveal">
         <div class="kicker">Before you join</div>
         <h2>What physicians ask first.</h2>
+        <div class="route-diagram" aria-hidden="true">
+          <svg viewBox="0 0 400 70" focusable="false">
+            <line x1="24" y1="35" x2="196" y2="35" style="stroke:var(--rust); stroke-width:2;"></line>
+            <line x1="204" y1="35" x2="376" y2="35" style="stroke:var(--plum); stroke-width:2; stroke-dasharray:1 7; stroke-linecap:round; opacity:0.55;"></line>
+            <circle cx="24" cy="35" r="9" style="fill:var(--rust);"></circle>
+            <circle cx="200" cy="35" r="7" style="fill:var(--cream); stroke:var(--plum); stroke-width:2;"></circle>
+            <circle cx="376" cy="35" r="7" style="fill:var(--cream); stroke:var(--plum); stroke-width:2;"></circle>
+          </svg>
+          <div class="route-stops">
+            <div class="route-stop">
+              <div class="route-stop-label">BC — live</div>
+              <div class="route-stop-sub">Verified and shipping today.</div>
+            </div>
+            <div class="route-stop">
+              <div class="route-stop-label">Ontario — next</div>
+              <div class="route-stop-sub">Codes verified, launching after BC.</div>
+            </div>
+            <div class="route-stop">
+              <div class="route-stop-label">Alberta — next</div>
+              <div class="route-stop-sub">Codes verified, launching after BC.</div>
+            </div>
+          </div>
+        </div>
       </div>
       <div id="faq">
         <div class="faq-item reveal">
@@ -479,6 +524,11 @@
 </section>
 
 <section class="final-cta">
+  <svg class="cta-ring" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <circle cx="120" cy="120" r="100" style="fill:none; stroke:var(--cream); stroke-width:1.5; opacity:0.4;"></circle>
+    <circle cx="120" cy="120" r="72" style="fill:none; stroke:var(--cream); stroke-width:1.5; stroke-dasharray:3 10; stroke-linecap:round; opacity:0.5;"></circle>
+    <circle cx="120" cy="120" r="44" style="fill:none; stroke:var(--cream); stroke-width:1.5; opacity:0.3;"></circle>
+  </svg>
   <div class="wrap">
     <div class="cta-grid">
       <div class="reveal">
