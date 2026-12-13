@@ -86,6 +86,23 @@
   .hero-visual{ border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -20px rgba(67,40,75,0.45); }
   .hero-visual img{ display:block; width:100%; height:auto; }
 
+  /* Trust strip — the three real claims, given badge-weight instead of
+     living only as prose in the stats band + FAQ. Design-audit refinement 1,
+     Dec 2026 (approved). Same tokens, no new colours. */
+  .trust-strip{ padding:36px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .trust-strip-inner{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .trust-strip-label{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; }
+  .trust-badges{ display:flex; flex-wrap:wrap; gap:10px; flex:1; }
+  .trust-badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--ink);
+    background:var(--cream-dim); border:1px solid var(--line); padding:9px 16px 9px 13px; border-radius:999px;
+    min-height:44px; text-decoration:none;
+  }
+  .trust-badge:hover{ border-color:var(--rust); }
+  .trust-badge:focus-visible{ outline:2px solid var(--rust); outline-offset:2px; }
+  .trust-badge .ic{ width:16px; height:16px; flex-shrink:0; }
+  .trust-badge .ic svg{ width:100%; height:100%; display:block; }
+
   .stats-band{ background:var(--plum); color:var(--cream); padding:56px 0; }
   .stats-grid{display:grid; grid-template-columns:1fr; gap:36px; text-align:left;}
   @media (min-width:768px){ .stats-grid{grid-template-columns:repeat(3,1fr);} }
@@ -110,7 +127,14 @@
   .bento > div{
     background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px;
     display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:18px;
+    position:relative;
   }
+  /* Repeated card grammar (design-audit refinement 5): every bento tile —
+     current four and any future one — shares icon + step number + tag +
+     title + description, in that order, so density can grow without the
+     page reading as a loose pile of cards. */
+  .bento-top{ display:flex; align-items:flex-start; justify-content:space-between; width:100%; gap:12px; }
+  .bento-step{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); opacity:.6; }
   .bento-icon{ width:64px; height:64px; border-radius:14px; overflow:hidden; }
   .bento-icon img{ width:100%; height:100%; object-fit:cover; }
   .bento h3{font-family:var(--serif); font-size:22px; font-weight:500; color:var(--plum); margin-bottom:10px;}
@@ -211,7 +235,27 @@
   </div>
 </section>
 
-<section class="stats-band">
+<section class="trust-strip">
+  <div class="wrap trust-strip-inner">
+    <span class="trust-strip-label">What Déa actually promises</span>
+    <div class="trust-badges">
+      <a class="trust-badge" href="#faq-a-1" onclick="openFaqAndScroll(event,'faq-a-1')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Local-first by default
+      </a>
+      <a class="trust-badge" href="#stats-band" onclick="openFaqAndScroll(event,'faq-a-2')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        100% physician-reviewed
+      </a>
+      <a class="trust-badge" href="#faq-a-2" onclick="openFaqAndScroll(event,'faq-a-2')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A8442A" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        Nothing auto-submits
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band" id="stats-band">
   <div class="wrap stats-grid">
     <div class="reveal">
       <div class="stat-num">0</div>
@@ -237,7 +281,10 @@
     </div>
     <div class="bento">
       <div class="b1 reveal">
-        <div class="bento-icon"><img src="/assets/web/feature-note-to-codes.png" alt="" width="44" height="44" loading="lazy"></div>
+        <div class="bento-top">
+          <div class="bento-icon"><img src="/assets/web/feature-note-to-codes.png" alt="" width="44" height="44" loading="lazy"></div>
+          <span class="bento-step">01</span>
+        </div>
         <div>
           <div class="tag">Note → Codes</div>
           <h3>Dictate, don't data-entry.</h3>
@@ -245,7 +292,10 @@
         </div>
       </div>
       <div class="b2 reveal">
-        <div class="bento-icon"><img src="/assets/web/feature-audit-trail.png" alt="" width="44" height="44" loading="lazy"></div>
+        <div class="bento-top">
+          <div class="bento-icon"><img src="/assets/web/feature-audit-trail.png" alt="" width="44" height="44" loading="lazy"></div>
+          <span class="bento-step">02</span>
+        </div>
         <div>
           <div class="tag">Audit trail</div>
           <h3>Nothing auto-submits.</h3>
@@ -253,7 +303,10 @@
         </div>
       </div>
       <div class="b3 reveal">
-        <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
+        <div class="bento-top">
+          <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
+          <span class="bento-step">03</span>
+        </div>
         <div>
           <div class="tag">Refusal chasing</div>
           <h3>Rejections, tracked.</h3>
@@ -261,7 +314,10 @@
         </div>
       </div>
       <div class="b4 reveal">
-        <div class="bento-icon"><img src="/assets/web/feature-bc-correct.png" alt="" width="44" height="44" loading="lazy"></div>
+        <div class="bento-top">
+          <div class="bento-icon"><img src="/assets/web/feature-bc-correct.png" alt="" width="44" height="44" loading="lazy"></div>
+          <span class="bento-step">04</span>
+        </div>
         <div>
           <div class="tag">Built for the clinic you actually have</div>
           <h3>BC-correct today. Expanding deliberately.</h3>
@@ -333,6 +389,18 @@
     var item = q.parentElement;
     var open = item.classList.toggle('open');
     q.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  // Trust badges link to proof, not just a claim — each opens the FAQ item
+  // (or the stats band) that backs it up and scrolls it into view.
+  function openFaqAndScroll(e, answerId){
+    var target = document.getElementById(answerId);
+    if (target) {
+      var item = target.closest('.faq-item');
+      if (item && !item.classList.contains('open')) {
+        toggleFaq(item.querySelector('.faq-q'));
+      }
+    }
   }
   function faqKeydown(e, q){
     if (e.key === 'Enter' || e.key === ' '){
