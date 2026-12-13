@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Déa — Billing codes for BC physicians, done right</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Déa turns a day of clinical notes into clean, defensible billing codes for BC fee-for-service physicians and surgeons. Local-first, physician-reviewed, nothing auto-submits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +42,7 @@
     background:var(--rust); padding:10px 20px; border-radius:100px; border:none;
     cursor:pointer; min-height:44px; display:inline-flex; align-items:center;
   }
-  .nav-cta:hover{background:var(--rust-light);}
+  .nav-cta:hover{background:var(--plum);}
 
   .hero{ padding:64px 0 48px; position:relative; }
   @media (min-width:900px){ .hero{ padding:96px 0 80px; } }
@@ -65,7 +66,7 @@
   @media (min-width:560px){ .waitlist-form{ flex-direction:row; } }
   .waitlist-form input{
     flex:1; font-family:var(--sans); font-size:16px; padding:15px 18px;
-    border:1.5px solid var(--line); border-radius:10px; background:#fff; min-height:48px;
+    border:1.5px solid rgba(36,21,33,0.3); border-radius:10px; background:#fff; min-height:48px;
     color:var(--ink);
   }
   .waitlist-form input:focus{outline:2px solid var(--rust); outline-offset:1px; border-color:var(--rust);}
@@ -191,20 +192,20 @@
       <h1>Stop leaving <em>billable work</em> on the table.</h1>
       <p class="hero-sub">Déa turns a day of notes into clean, defensible billing codes — then catches the refusals before they cost you. Built local-first, physician-reviewed, no code ever auto-submitted.</p>
 
-      <form class="waitlist-form" id="waitlist-form">
+      <form class="waitlist-form" id="waitlist-form" method="post" action="#waitlist-top">
         <input id="waitlist-top" type="email" name="email" placeholder="you@clinic.ca" required aria-label="Email address">
         <button type="submit">Request early access</button>
       </form>
       <div class="form-note"><strong>Early-access physicians</strong> get founding pricing locked for 24 months.</div>
 
       <div class="proof-row">
-        <div class="avatar-row"><img src="/assets/avatar-row.png" alt="" width="140" height="93" loading="lazy"></div>
+        <div class="avatar-row"><img src="/assets/web/avatar-row.png" alt="" width="140" height="93" loading="lazy"></div>
         <span>Now welcoming BC surgeons and specialists to early access.</span>
       </div>
     </div>
 
     <div class="hero-visual reveal">
-      <img src="/assets/hero-visual.png" alt="Illustration of a clinical note becoming billing codes" width="900" height="675">
+      <img src="/assets/web/hero-visual.png" alt="Illustration of a clinical note becoming billing codes" width="900" height="675">
     </div>
   </div>
 </section>
@@ -235,7 +236,7 @@
     </div>
     <div class="bento">
       <div class="b1 reveal">
-        <div class="bento-icon"><img src="/assets/feature-note-to-codes.png" alt=""></div>
+        <div class="bento-icon"><img src="/assets/web/feature-note-to-codes.png" alt="" width="44" height="44" loading="lazy"></div>
         <div>
           <div class="tag">Note → Codes</div>
           <h3>Dictate, don't data-entry.</h3>
@@ -243,7 +244,7 @@
         </div>
       </div>
       <div class="b2 reveal">
-        <div class="bento-icon"><img src="/assets/feature-audit-trail.png" alt=""></div>
+        <div class="bento-icon"><img src="/assets/web/feature-audit-trail.png" alt="" width="44" height="44" loading="lazy"></div>
         <div>
           <div class="tag">Audit trail</div>
           <h3>Nothing auto-submits.</h3>
@@ -251,7 +252,7 @@
         </div>
       </div>
       <div class="b3 reveal">
-        <div class="bento-icon"><img src="/assets/feature-refusal-chasing.png" alt=""></div>
+        <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
         <div>
           <div class="tag">Refusal chasing</div>
           <h3>Rejections, tracked.</h3>
@@ -259,7 +260,7 @@
         </div>
       </div>
       <div class="b4 reveal">
-        <div class="bento-icon"><img src="/assets/feature-bc-correct.png" alt=""></div>
+        <div class="bento-icon"><img src="/assets/web/feature-bc-correct.png" alt="" width="44" height="44" loading="lazy"></div>
         <div>
           <div class="tag">Built for the clinic you actually have</div>
           <h3>BC-correct today. Expanding deliberately.</h3>
@@ -285,20 +286,20 @@
     </div>
     <div id="faq">
       <div class="faq-item reveal">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Does patient data ever leave my device? <span class="plus">+</span></div>
-        <div class="faq-a">Not by default. Déa is local-first — the sync mode you choose determines what, if anything, touches our servers, and we'll always be explicit about which mode you're in.</div>
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-1" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does patient data ever leave my device? <span class="plus">+</span></div>
+        <div class="faq-a" id="faq-a-1">Not by default. Déa is local-first — the sync mode you choose determines what, if anything, touches our servers, and we'll always be explicit about which mode you're in.</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Does it auto-submit claims? <span class="plus">+</span></div>
-        <div class="faq-a">Never. Every code is a suggestion with a confidence score and rationale — you review and submit.</div>
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does it auto-submit claims? <span class="plus">+</span></div>
+        <div class="faq-a" id="faq-a-2">Never. Every code is a suggestion with a confidence score and rationale — you review and submit.</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What does early access cost? <span class="plus">+</span></div>
-        <div class="faq-a">Founding-cohort pricing locks for 24 months once you're off the waitlist. Exact pricing is confirmed when we reach out.</div>
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">What does early access cost? <span class="plus">+</span></div>
+        <div class="faq-a" id="faq-a-3">Founding-cohort pricing locks for 24 months once you're off the waitlist. Exact pricing is confirmed when we reach out.</div>
       </div>
       <div class="faq-item reveal">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is this just for BC? <span class="plus">+</span></div>
-        <div class="faq-a">BC is where every code is verified today. Expansion to other provinces and the US follows the same verify-before-ship standard, not a blanket rollout.</div>
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Is this just for BC? <span class="plus">+</span></div>
+        <div class="faq-a" id="faq-a-4">BC is where every code is verified today. Expansion to other provinces and the US follows the same verify-before-ship standard, not a blanket rollout.</div>
       </div>
     </div>
   </div>
@@ -309,7 +310,7 @@
     <div class="reveal">
       <h2>Your next shift could already be billed correctly.</h2>
       <p class="section-sub" style="color:rgba(251,248,242,0.85); margin-bottom:32px;">Join the waitlist — we're onboarding BC surgeons and specialists first.</p>
-      <form class="waitlist-form" id="waitlist-form-bottom">
+      <form class="waitlist-form" id="waitlist-form-bottom" method="post" action="#waitlist-form-bottom">
         <input type="email" name="email" placeholder="you@clinic.ca" required aria-label="Email address">
         <button type="submit">Request early access</button>
       </form>
@@ -324,18 +325,46 @@
   </div>
 </footer>
 
-<div class="confirm-overlay" id="confirm-overlay">
+<div class="confirm-overlay" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
   <div class="confirm-card">
-    <h3>You're on the list.</h3>
+    <h3 id="confirm-title">You're on the list.</h3>
     <p>We'll be in touch before general availability. BC surgeons and specialists are first in line.</p>
-    <button class="confirm-close" onclick="document.getElementById('confirm-overlay').classList.remove('show')">Close</button>
+    <button class="confirm-close" id="confirm-close-btn" onclick="closeConfirm()">Close</button>
   </div>
 </div>
 
 <script>
+  var lastFocused = null;
+
+  function toggleFaq(q){
+    var item = q.parentElement;
+    var open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function faqKeydown(e, q){
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      toggleFaq(q);
+    }
+  }
+
+  function openConfirm(){
+    lastFocused = document.activeElement;
+    var overlay = document.getElementById('confirm-overlay');
+    overlay.classList.add('show');
+    document.getElementById('confirm-close-btn').focus();
+  }
+  function closeConfirm(){
+    document.getElementById('confirm-overlay').classList.remove('show');
+    if (lastFocused) lastFocused.focus();
+  }
+  document.getElementById('confirm-overlay').addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeConfirm();
+  });
+
   function mockSubmit(e){
     e.preventDefault();
-    document.getElementById('confirm-overlay').classList.add('show');
+    openConfirm();
   }
   document.getElementById('waitlist-form').addEventListener('submit', mockSubmit);
   document.getElementById('waitlist-form-bottom').addEventListener('submit', mockSubmit);
