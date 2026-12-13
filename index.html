@@ -86,6 +86,35 @@
   .hero-visual{ border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -20px rgba(67,40,75,0.45); }
   .hero-visual img{ display:block; width:100%; height:auto; }
 
+  /* Dashboard-preview hero — replaces the flat icon illustration with a
+     mocked product panel (note → matched code → confidence → Accept/Edit),
+     the same shape as the deck's "Code" slide. Design-audit refinement 2,
+     Dec 2026. No new fonts/colours — same tokens as the rest of the page.
+     Fully decorative (aria-hidden), one role="img" label on the wrapper. */
+  .pp-card{ background:var(--cream-dim); font-family:var(--sans); }
+  .pp-chrome{ display:flex; align-items:center; gap:6px; padding:14px 18px; background:var(--plum); }
+  .pp-dot{ width:8px; height:8px; border-radius:50%; background:rgba(251,248,242,0.35); }
+  .pp-chrome-title{ margin-left:10px; font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:rgba(251,248,242,0.75); }
+  .pp-body{ padding:26px 24px 28px; }
+  .pp-note-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:8px; }
+  .pp-note-text{ font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ink); line-height:1.5; padding-bottom:18px; border-bottom:1px dashed var(--line); margin-bottom:18px; }
+  .pp-match-arrow{ font-family:var(--mono); font-size:11px; color:var(--rust); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
+  .pp-code-chip{ background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .pp-code-top{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .pp-code-num{ font-family:var(--mono); font-weight:600; font-size:16px; color:var(--plum); }
+  .pp-code-name{ font-size:14px; color:var(--ink-soft); }
+  .pp-confidence{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .pp-confidence-bar{ flex:1; height:6px; border-radius:3px; background:var(--cream-dim); overflow:hidden; }
+  .pp-confidence-fill{ height:100%; background:var(--rust); border-radius:3px; }
+  .pp-confidence-label{ font-family:var(--mono); font-size:12px; color:var(--rust); white-space:nowrap; }
+  .pp-actions{ display:flex; gap:10px; }
+  .pp-accept-mock, .pp-edit-mock{ font-family:var(--sans); font-weight:600; font-size:13px; padding:8px 16px; border-radius:8px; display:inline-block; }
+  .pp-accept-mock{ background:var(--plum); color:var(--cream); }
+  .pp-edit-mock{ background:transparent; border:1.5px solid var(--line); color:var(--ink-soft); }
+  .pp-row-ghost{ display:flex; align-items:center; gap:10px; margin-top:14px; padding:10px 14px; opacity:0.55; font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
+  .pp-ghost-code{ font-weight:600; color:var(--plum); }
+  .pp-ghost-name{ flex:1; }
+
   /* Trust strip — the three real claims, given badge-weight instead of
      living only as prose in the stats band + FAQ. Design-audit refinement 1,
      Dec 2026 (approved). Same tokens, no new colours. */
@@ -105,7 +134,17 @@
 
   .stats-band{ background:var(--plum); color:var(--cream); padding:56px 0; }
   .stats-grid{display:grid; grid-template-columns:1fr; gap:36px; text-align:left;}
-  @media (min-width:768px){ .stats-grid{grid-template-columns:repeat(3,1fr);} }
+  /* Desktop: unequal column widths + vertical dividers + a staggered
+     baseline instead of three identical centred-feeling thirds — the same
+     numbers, composed with intention for a wide screen. Design-audit
+     refinement 4, Dec 2026 (desktop-intention pass). */
+  @media (min-width:768px) and (max-width:1023px){ .stats-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:1024px){
+    .stats-grid{ grid-template-columns:0.7fr 0.9fr 1.3fr; gap:0; align-items:end; }
+    .stats-grid > div{ padding:0 44px; border-left:1px solid rgba(251,248,242,0.18); }
+    .stats-grid > div:first-child{ border-left:none; padding-left:0; }
+    .stats-grid > div:nth-child(2){ padding-bottom:22px; }
+  }
   .stat-num{font-family:var(--serif); font-weight:500; font-size:clamp(2.6rem,5vw,3.6rem); color:var(--cream);}
   .stat-num .u{color:#F2C28C; font-size:0.5em; vertical-align:super;}
   .stat-label{font-size:15px; color:rgba(251,248,242,0.7); margin-top:8px; max-width:32ch;}
@@ -119,11 +158,29 @@
   .bento{ display:grid; grid-template-columns:1fr; gap:20px; }
   @media (min-width:768px){
     .bento{grid-template-columns:repeat(6,1fr); grid-auto-rows:minmax(180px,auto);}
-    .bento .b1{grid-column:span 4;}
-    .bento .b2{grid-column:span 2;}
-    .bento .b3{grid-column:span 2;}
-    .bento .b4{grid-column:span 4;}
+    .bento .b1{grid-column:span 3;}
+    .bento .b2{grid-column:span 3;}
+    .bento .b3{grid-column:span 6; order:-1;}
+    .bento .b4{grid-column:span 6;}
   }
+  /* True bento: one dominant, differently-composed block (refusal chasing,
+     the $140K stat) instead of four identical tiles. Design-audit
+     refinement 3, Dec 2026 — implements the CMO audit's "break the
+     uniformity" recommendation that never got built. */
+  .bento-dominant{ transition:transform 0.25s ease, box-shadow 0.25s ease; }
+  .bento-dominant:hover{ transform:translateY(-4px); box-shadow:0 20px 44px -26px rgba(67,40,75,0.4); }
+  .bento-dominant-inner{ display:flex; flex-direction:column; gap:26px; width:100%; }
+  @media (min-width:900px){ .bento-dominant-inner{ flex-direction:row; align-items:stretch; gap:40px; } }
+  .dominant-stat-block{ display:flex; flex-direction:column; justify-content:center; gap:12px; }
+  @media (min-width:900px){ .dominant-stat-block{ flex:0 0 240px; border-right:1px solid var(--line); padding-right:36px; } }
+  .dominant-stat-num{ font-family:var(--serif); font-weight:500; font-size:clamp(2.4rem,4vw,3.2rem); color:var(--rust); line-height:1; }
+  .dominant-stat-num .u{ font-size:0.4em; vertical-align:super; }
+  .dominant-stat-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); max-width:22ch; }
+  .dominant-flow{ display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .dominant-flow-step{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--plum); background:var(--cream-dim); border-radius:999px; padding:6px 10px; }
+  .dominant-flow-arrow{ color:var(--rust); font-size:13px; }
+  .dominant-content{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+  .dominant-content .bento-icon{ margin-bottom:0; }
   .bento > div{
     background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px;
     display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:18px;
@@ -153,6 +210,16 @@
   .t-attrib{margin-top:28px; font-family:var(--sans); font-size:14px; color:var(--ink-soft); font-style:normal;}
   .t-attrib strong{color:var(--plum); display:block; font-size:15px; margin-bottom:2px;}
 
+  /* FAQ as a split editorial layout at desktop — label column + a capped
+     answer column that uses the extra width intentionally instead of one
+     centred mobile-width block stretched into empty side margins.
+     Design-audit refinement 5, Dec 2026 (desktop-intention pass). */
+  .faq-layout{ display:grid; grid-template-columns:1fr; gap:40px; }
+  @media (min-width:900px){
+    .faq-layout{ grid-template-columns:0.85fr 1.15fr; gap:72px; align-items:start; }
+    .faq-layout .section-head{ position:sticky; top:110px; margin-bottom:0; }
+  }
+  #faq{ max-width:640px; }
   .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
   .faq-q{
     display:flex; align-items:center; justify-content:space-between; cursor:pointer;
@@ -173,6 +240,18 @@
   .final-cta .waitlist-form input{border:1.5px solid rgba(251,248,242,0.3); background:rgba(251,248,242,0.95);}
   .final-cta .waitlist-form button{background:var(--plum);}
   .final-cta .waitlist-form button:hover{background:var(--plum-light);}
+  /* CTA band as two columns at desktop — copy+form on the left, a compact
+     recap of the three proof numbers (same figures as the stats band) on
+     the right, instead of one centred block floating in a wide rust field.
+     Design-audit refinement 6, Dec 2026 (desktop-intention pass). */
+  .cta-grid{ display:grid; grid-template-columns:1fr; gap:48px; position:relative; z-index:1; }
+  @media (min-width:960px){ .cta-grid{ grid-template-columns:1.3fr 0.9fr; gap:72px; align-items:center; } }
+  .cta-recap{ display:flex; flex-direction:column; }
+  .cta-recap-item{ display:flex; align-items:baseline; gap:16px; padding:18px 0; border-top:1px solid rgba(251,248,242,0.22); }
+  .cta-recap-item:first-child{ border-top:none; padding-top:0; }
+  .cta-recap-num{ font-family:var(--serif); font-weight:500; font-size:1.9rem; color:var(--cream); flex:0 0 auto; min-width:2.6em; }
+  .cta-recap-num .u{ color:#F2C28C; font-size:0.6em; vertical-align:super; }
+  .cta-recap-label{ font-size:13px; color:rgba(251,248,242,0.78); line-height:1.5; }
 
   footer{
     padding:40px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft);
@@ -185,6 +264,8 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{animation:none;}
     .eyebrow::before{animation:none;}
+    .bento-dominant{transition:none;}
+    .bento-dominant:hover{transform:none;}
   }
 
   .confirm-overlay{
@@ -230,7 +311,36 @@
     </div>
 
     <div class="hero-visual reveal">
-      <img src="/assets/web/hero-visual.png" alt="Illustration of a clinical note becoming billing codes" width="900" height="675">
+      <div class="pp-card" role="img" aria-label="Déa interface showing a clinical note matched to billing code 00120, Office visit, established patient, at 92% confidence, with Accept and Edit actions">
+        <div class="pp-chrome" aria-hidden="true">
+          <span class="pp-dot"></span><span class="pp-dot"></span><span class="pp-dot"></span>
+          <span class="pp-chrome-title">déa — today's notes</span>
+        </div>
+        <div class="pp-body" aria-hidden="true">
+          <div class="pp-note-label">Note</div>
+          <p class="pp-note-text">"67F, follow-up HTN. BP 128/80, stable on current meds. 14 min counseling on lifestyle, renewed Rx."</p>
+          <span class="pp-match-arrow">↓ matched</span>
+          <div class="pp-code-chip">
+            <div class="pp-code-top">
+              <span class="pp-code-num">00120</span>
+              <span class="pp-code-name">Office visit — established patient</span>
+            </div>
+            <div class="pp-confidence">
+              <div class="pp-confidence-bar"><div class="pp-confidence-fill" style="width:92%"></div></div>
+              <span class="pp-confidence-label">92% confidence</span>
+            </div>
+            <div class="pp-actions">
+              <span class="pp-accept-mock">Accept</span>
+              <span class="pp-edit-mock">Edit</span>
+            </div>
+          </div>
+          <div class="pp-row-ghost">
+            <span class="pp-ghost-code">03333</span>
+            <span class="pp-ghost-name">Counseling, chronic disease mgmt</span>
+            <span class="pp-ghost-conf">88%</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -302,15 +412,26 @@
           <p>Every code carries its rationale. You approve before anything goes out.</p>
         </div>
       </div>
-      <div class="b3 reveal">
-        <div class="bento-top">
-          <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
-          <span class="bento-step">03</span>
-        </div>
-        <div>
-          <div class="tag">Refusal chasing</div>
-          <h3>Refused claims get chased, not written off.</h3>
-          <p>Déa reads the refusal in MSP's own words, drafts the fix, and escalates anything late, large or stuck. Physicians who code their own claims capture only 71.5% of billable value on average — an illustrative ≈$140K/year left per physician (research estimate, not a guarantee).</p>
+      <div class="b3 reveal bento-dominant">
+        <div class="bento-dominant-inner">
+          <div class="dominant-stat-block">
+            <span class="bento-step">03</span>
+            <div class="dominant-stat-num">≈$140K<span class="u">/yr</span></div>
+            <div class="dominant-stat-label">illustrative — research estimate, not a guarantee</div>
+            <div class="dominant-flow" aria-hidden="true">
+              <span class="dominant-flow-step">Refused</span>
+              <span class="dominant-flow-arrow">→</span>
+              <span class="dominant-flow-step">Fix drafted</span>
+              <span class="dominant-flow-arrow">→</span>
+              <span class="dominant-flow-step">Escalated</span>
+            </div>
+          </div>
+          <div class="dominant-content">
+            <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
+            <div class="tag">Refusal chasing</div>
+            <h3>Refused claims get chased, not written off.</h3>
+            <p>Déa reads the refusal in MSP's own words, drafts the fix, and escalates anything late, large or stuck. Physicians who code their own claims capture only 71.5% of billable value on average — an illustrative ≈$140K/year left per physician (research estimate, not a guarantee).</p>
+          </div>
         </div>
       </div>
       <div class="b4 reveal">
@@ -329,27 +450,29 @@
 </section>
 
 <section class="section">
-  <div class="wrap" style="max-width:760px;">
-    <div class="section-head reveal">
-      <div class="kicker">Before you join</div>
-      <h2>What physicians ask first.</h2>
-    </div>
-    <div id="faq">
-      <div class="faq-item reveal">
-        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-1" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does patient data ever leave my device? <span class="plus">+</span></div>
-        <div class="faq-a" id="faq-a-1">Not by default. Déa is local-first — the sync mode you choose determines what, if anything, touches our servers, and we'll always be explicit about which mode you're in.</div>
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="section-head reveal">
+        <div class="kicker">Before you join</div>
+        <h2>What physicians ask first.</h2>
       </div>
-      <div class="faq-item reveal">
-        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does it auto-submit claims? <span class="plus">+</span></div>
-        <div class="faq-a" id="faq-a-2">Never. Every code is a suggestion with a confidence score and rationale — you review and submit.</div>
-      </div>
-      <div class="faq-item reveal">
-        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">What does early access cost? <span class="plus">+</span></div>
-        <div class="faq-a" id="faq-a-3">We haven't set final pricing yet, because we're still confirming it with the first physicians using Déa. Whatever it lands at, early-access physicians keep that rate locked for 24 months.</div>
-      </div>
-      <div class="faq-item reveal">
-        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Is this just for BC? <span class="plus">+</span></div>
-        <div class="faq-a" id="faq-a-4">BC is where every code is verified today. Expansion to other provinces and the US follows the same verify-before-ship standard, not a blanket rollout.</div>
+      <div id="faq">
+        <div class="faq-item reveal">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-1" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does patient data ever leave my device? <span class="plus">+</span></div>
+          <div class="faq-a" id="faq-a-1">Not by default. Déa is local-first — the sync mode you choose determines what, if anything, touches our servers, and we'll always be explicit about which mode you're in.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Does it auto-submit claims? <span class="plus">+</span></div>
+          <div class="faq-a" id="faq-a-2">Never. Every code is a suggestion with a confidence score and rationale — you review and submit.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">What does early access cost? <span class="plus">+</span></div>
+          <div class="faq-a" id="faq-a-3">We haven't set final pricing yet, because we're still confirming it with the first physicians using Déa. Whatever it lands at, early-access physicians keep that rate locked for 24 months.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaq(this)" onkeydown="faqKeydown(event,this)">Is this just for BC? <span class="plus">+</span></div>
+          <div class="faq-a" id="faq-a-4">BC is where every code is verified today. Expansion to other provinces and the US follows the same verify-before-ship standard, not a blanket rollout.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -357,13 +480,29 @@
 
 <section class="final-cta">
   <div class="wrap">
-    <div class="reveal">
-      <h2>Your next shift could already be billed correctly.</h2>
-      <p class="section-sub" style="color:rgba(251,248,242,0.85); margin-bottom:32px;">Join the waitlist — we're onboarding BC surgeons and specialists first.</p>
-      <form class="waitlist-form" id="waitlist-form-bottom" method="post" action="#waitlist-form-bottom">
-        <input type="email" name="email" placeholder="you@deamedical.ca" required aria-label="Email address">
-        <button type="submit">Request early access</button>
-      </form>
+    <div class="cta-grid">
+      <div class="reveal">
+        <h2>Your next shift could already be billed correctly.</h2>
+        <p class="section-sub" style="color:rgba(251,248,242,0.85); margin-bottom:32px;">Join the waitlist — we're onboarding BC surgeons and specialists first.</p>
+        <form class="waitlist-form" id="waitlist-form-bottom" method="post" action="#waitlist-form-bottom">
+          <input type="email" name="email" placeholder="you@deamedical.ca" required aria-label="Email address">
+          <button type="submit">Request early access</button>
+        </form>
+      </div>
+      <div class="cta-recap reveal" aria-hidden="true">
+        <div class="cta-recap-item">
+          <div class="cta-recap-num">0</div>
+          <div class="cta-recap-label">patient-identifying data stored off-device by default</div>
+        </div>
+        <div class="cta-recap-item">
+          <div class="cta-recap-num">BC<span class="u">+</span></div>
+          <div class="cta-recap-label">province-correct codes today, multi-jurisdiction on the roadmap</div>
+        </div>
+        <div class="cta-recap-item">
+          <div class="cta-recap-num">100<span class="u">%</span></div>
+          <div class="cta-recap-label">of suggested codes reviewed by you before anything submits — nothing auto-files</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
