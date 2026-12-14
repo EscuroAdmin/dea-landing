@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Déa</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="How to reach the team behind Déa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#43284B; --plum-light:#5f3d6b; --cream:#FBF8F2; --cream-dim:#f2ecdf;
+    --rust:#A8442A; --rust-light:#c25a3d; --ink:#241521; --ink-soft:#5a4a57;
+    --line: rgba(36,21,33,0.12);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--cream); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{color:var(--rust);}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  @media (min-width:768px){ .wrap{padding:0 48px;} }
+  nav.topnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 24px; position:sticky; top:0; z-index:40; background:rgba(251,248,242,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  @media (min-width:768px){ nav.topnav{padding:22px 48px;} }
+  .logo{font-family:var(--serif); font-style:italic; font-weight:500; font-size:26px; color:var(--plum); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; min-width:44px;}
+  .logo .dot{color:var(--rust);}
+  .back-link{ font-family:var(--sans); font-weight:600; font-size:14px; color:var(--plum); text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+  main{ padding:48px 0 80px; }
+  .kicker{font-family:var(--mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:14px;}
+  h1{font-family:var(--serif); font-weight:500; font-size:clamp(2rem,5vw,2.8rem); color:var(--plum); line-height:1.1; margin-bottom:20px;}
+  p, li{font-size:16px; line-height:1.7; color:var(--ink-soft); margin-bottom:14px;}
+  strong{color:var(--ink);}
+  .contact-card{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px; margin-top:28px; }
+  .contact-row{ display:flex; flex-direction:column; gap:4px; padding:16px 0; border-top:1px solid var(--line); }
+  .contact-row:first-child{ border-top:none; padding-top:0; }
+  .contact-label{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); }
+  .contact-value{ font-size:17px; color:var(--plum); font-weight:600; }
+  footer{ padding:40px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+  footer a{ text-decoration:underline; }
+  footer nav{ display:flex; flex-wrap:wrap; gap:16px; }
+  footer nav a{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="logo" href="/">déa<span class="dot">.</span></a>
+  <a class="back-link" href="/">← Back to déa</a>
+</nav>
+
+<main class="wrap">
+  <div class="kicker">Contact</div>
+  <h1>Talk to the team behind déa</h1>
+  <p>Questions about early access, pricing, how Déa handles your data, or anything else? Reach out directly. We read everything that comes in.</p>
+
+  <div class="contact-card">
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <span class="contact-value"><a href="mailto:hello@deamedical.ca">hello@deamedical.ca</a></span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Company</span>
+      <span class="contact-value">Escuro Productions Inc.</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Based in</span>
+      <span class="contact-value">Vancouver, British Columbia, Canada</span>
+    </div>
+  </div>
+
+  <p style="margin-top:32px;">For privacy or data-deletion requests specifically, see our <a href="/privacy">privacy policy</a>. The same email above works, just say what you're asking for.</p>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; width:100%; align-items:center;">
+    <span>déa, a product of Escuro Productions Inc. — Canadian medical billing, made clear.</span>
+    <nav aria-label="Legal and contact">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

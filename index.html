@@ -96,13 +96,12 @@
   .pp-dot{ width:8px; height:8px; border-radius:50%; background:rgba(251,248,242,0.35); }
   .pp-chrome-title{ margin-left:10px; font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:rgba(251,248,242,0.75); }
   .pp-body{ padding:26px 24px 28px; }
-  .pp-note-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:8px; }
+  .pp-note-label{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:8px; }
   .pp-note-text{ font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ink); line-height:1.5; padding-bottom:18px; border-bottom:1px dashed var(--line); margin-bottom:18px; }
-  .pp-match-arrow{ font-family:var(--mono); font-size:11px; color:var(--rust); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
+  .pp-match-arrow{ font-family:var(--mono); font-size:12px; color:var(--rust); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; display:block; }
   .pp-code-chip{ background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:18px 20px; }
   .pp-code-top{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
   .pp-code-num{ font-family:var(--mono); font-weight:600; font-size:16px; color:var(--plum); font-feature-settings:"zero" 1; font-variant-numeric:slashed-zero; }
-  .pp-ghost-code{ font-feature-settings:"zero" 1; font-variant-numeric:slashed-zero; }
   .pp-code-name{ font-size:14px; color:var(--ink-soft); }
   .pp-confidence{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
   .pp-confidence-bar{ flex:1; height:6px; border-radius:3px; background:var(--cream-dim); overflow:hidden; }
@@ -112,9 +111,6 @@
   .pp-accept-mock, .pp-edit-mock{ font-family:var(--sans); font-weight:600; font-size:13px; padding:8px 16px; border-radius:8px; display:inline-block; }
   .pp-accept-mock{ background:var(--plum); color:var(--cream); }
   .pp-edit-mock{ background:transparent; border:1.5px solid var(--line); color:var(--ink-soft); }
-  .pp-row-ghost{ display:flex; align-items:center; gap:10px; margin-top:14px; padding:10px 14px; opacity:0.55; font-family:var(--mono); font-size:12px; color:var(--ink-soft); }
-  .pp-ghost-code{ font-weight:600; color:var(--plum); }
-  .pp-ghost-name{ flex:1; }
 
   /* Trust strip — the three real claims, given badge-weight instead of
      living only as prose in the stats band + FAQ. Design-audit refinement 1,
@@ -175,12 +171,14 @@
   @media (min-width:900px){ .dominant-stat-block{ flex:0 0 240px; border-right:1px solid var(--line); padding-right:36px; } }
   .dominant-stat-num{ font-family:var(--serif); font-weight:500; font-size:clamp(2.4rem,4vw,3.2rem); color:var(--rust); line-height:1; }
   .dominant-stat-num .u{ font-size:0.4em; vertical-align:super; }
-  .dominant-stat-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); max-width:22ch; }
+  .dominant-stat-label{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); max-width:22ch; }
   .dominant-flow{ display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
-  .dominant-flow-step{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--plum); background:var(--cream-dim); border-radius:999px; padding:6px 10px; }
+  .dominant-flow-step{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.03em; color:var(--plum); background:var(--cream-dim); border-radius:999px; padding:6px 10px; }
   .dominant-flow-arrow{ color:var(--rust); font-size:13px; }
   .dominant-content{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
   .dominant-content .bento-icon{ margin-bottom:0; }
+  .dominant-content p sup{ color:var(--rust); font-weight:600; }
+  .dominant-footnote{ font-size:13px !important; color:var(--ink-soft); opacity:0.8; line-height:1.5; margin-top:-4px; }
   .bento > div{
     background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px;
     display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:18px;
@@ -220,7 +218,7 @@
     .faq-layout .section-head{ position:sticky; top:110px; margin-bottom:0; }
   }
   #faq{ max-width:640px; }
-  .faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0; scroll-margin-top:110px;}
   .faq-q{
     display:flex; align-items:center; justify-content:space-between; cursor:pointer;
     font-family:var(--sans); font-weight:600; font-size:17px; color:var(--plum);
@@ -268,7 +266,7 @@
   .route-diagram svg{ display:block; width:100%; height:auto; }
   .route-stops{ display:flex; justify-content:space-between; gap:14px; margin-top:14px; }
   .route-stop{ flex:1; min-width:0; }
-  .route-stop-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--rust); margin-bottom:4px; }
+  .route-stop-label{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--rust); margin-bottom:4px; }
   .route-stop:not(:first-child) .route-stop-label{ color:var(--plum); opacity:0.8; }
   .route-stop-sub{ font-size:12.5px; color:var(--ink-soft); line-height:1.4; }
 
@@ -280,6 +278,10 @@
     display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
   }
   footer a{ text-decoration:underline; }
+  /* The global nav{} rule above styles the sticky top bar; reset it for the
+     footer's link nav, and give each link a 44px tap target. */
+  footer nav{ position:static; padding:0; background:none; backdrop-filter:none; border-bottom:none; z-index:auto; }
+  footer nav a{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
 
   .reveal{animation:fadeUp 0.6s ease both;}
   @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
@@ -322,10 +324,10 @@
       <p class="hero-sub">Dictate your day the way you already think about it.<br>Déa matches every billable moment to a code and shows you why.<br>Nothing files without your say-so.</p>
 
       <form class="waitlist-form" id="waitlist-form" method="post" action="#waitlist-top">
-        <input id="waitlist-top" type="email" name="email" placeholder="you@deamedical.ca" required aria-label="Email address">
+        <input id="waitlist-top" type="email" name="email" placeholder="you@deamedical.ca" required autocomplete="email" aria-label="Email address">
         <button type="submit">Request early access</button>
       </form>
-      <div class="form-note"><strong>Early-access physicians</strong> get founding pricing locked for 24 months.</div>
+      <div class="form-note"><strong>Early-access physicians</strong> get founding pricing locked for 24 months. By submitting, you agree to receive pricing, onboarding and launch emails about early access from Escuro Productions Inc. (Vancouver, BC, Canada; <a href="/contact">contact details</a>), under our <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. You can unsubscribe at any time.</div>
 
       <div class="proof-row">
         <span>Now welcoming BC surgeons and specialists to early access.</span>
@@ -333,19 +335,19 @@
     </div>
 
     <div class="hero-visual reveal">
-      <div class="pp-card" role="img" aria-label="Déa interface showing a clinical note matched to billing code 00120, Office visit, established patient, at 92% confidence, with Accept and Edit actions">
+      <div class="pp-card" role="img" aria-label="Déa interface showing a clinical note matched to billing code 16100, Visit in office for a patient age 60 to 69, at 92% confidence, with Accept and Edit actions">
         <div class="pp-chrome" aria-hidden="true">
           <span class="pp-dot"></span><span class="pp-dot"></span><span class="pp-dot"></span>
           <span class="pp-chrome-title">déa — today's notes</span>
         </div>
         <div class="pp-body" aria-hidden="true">
           <div class="pp-note-label">Note</div>
-          <p class="pp-note-text">"67F, follow-up HTN. BP 128/80, stable on current meds. 14 min counseling on lifestyle, renewed Rx."</p>
+          <p class="pp-note-text">"67F, follow-up HTN. BP 128/80, stable on current meds. Reviewed home readings, renewed Rx, recheck in 3 months."</p>
           <span class="pp-match-arrow">↓ matched</span>
           <div class="pp-code-chip">
             <div class="pp-code-top">
-              <span class="pp-code-num">00120</span>
-              <span class="pp-code-name">Office visit — established patient</span>
+              <span class="pp-code-num">16100</span>
+              <span class="pp-code-name">Visit, in office (age 60–69)</span>
             </div>
             <div class="pp-confidence">
               <div class="pp-confidence-bar"><div class="pp-confidence-fill" style="width:92%"></div></div>
@@ -355,11 +357,6 @@
               <span class="pp-accept-mock">Accept</span>
               <span class="pp-edit-mock">Edit</span>
             </div>
-          </div>
-          <div class="pp-row-ghost">
-            <span class="pp-ghost-code">03333</span>
-            <span class="pp-ghost-name">Counseling, chronic disease mgmt</span>
-            <span class="pp-ghost-conf">88%</span>
           </div>
         </div>
       </div>
@@ -378,10 +375,6 @@
       <a class="trust-badge" href="#faq-a-2" onclick="openFaqAndScroll(event,'faq-a-2')">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#43284B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         Peace of mind, nothing auto-submits
-      </a>
-      <a class="trust-badge" href="#stats-band" onclick="openFaqAndScroll(event,'faq-a-2')">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A8442A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        Hours back every week
       </a>
     </div>
   </div>
@@ -439,7 +432,7 @@
           <div class="dominant-stat-block">
             <span class="bento-step">03</span>
             <div class="dominant-stat-num">≈$140K<span class="u">/yr</span></div>
-            <div class="dominant-stat-label">illustrative — research estimate, not a guarantee</div>
+            <div class="dominant-stat-label">Déa's own estimate from a 2019 study, not a guarantee</div>
             <div class="dominant-flow" aria-hidden="true">
               <span class="dominant-flow-step">Refused</span>
               <span class="dominant-flow-arrow">→</span>
@@ -452,7 +445,8 @@
             <div class="bento-icon"><img src="/assets/web/feature-refusal-chasing.png" alt="" width="44" height="44" loading="lazy"></div>
             <div class="tag">Refusal chasing</div>
             <h3>Refused claims get chased, not written off.</h3>
-            <p>Déa reads the refusal in MSP's own words, drafts the fix, and escalates anything late, large or stuck. Physicians who code their own claims capture only 71.5% of billable value on average — an illustrative ≈$140K/year left per physician (research estimate, not a guarantee).</p>
+            <p>Déa reads the refusal in MSP's own words, drafts the fix, and escalates anything late, large or stuck. Separately, on the coding side: in a study of 17 practising Ontario surgeons who completed a scenario-based billing assessment, self-coding captured only 71.5% of billable value on average, a 28.5% gap.<sup>1</sup> The ≈$140K/year figure is a worked example, not a measurement: 28.5% of roughly $480K in annual billings. It's illustrative only, not a BC-specific or guaranteed number, and not a forecast of what refusal chasing recovers.</p>
+            <p class="dominant-footnote">1. Austin RE, von Schroeder HP. "How accurate are we?" <em>Can J Surg</em> 2019;62(5):340 (doi:10.1503/cjs.008718). 17 plastic/orthopedic staff surgeons in active practice in Ontario, recruited through two professional associations (not one institution), completing a 10-question scenario-based billing assessment, not real patient claims. The $140K figure is Déa's own arithmetic, not a number the study reports: 28.5% × about $480K a year ≈ $137K, rounded to ≈$140K. The $480K is our own planning assumption for one physician's annual billings, not an official or published average, so scale it to your own billings and treat the result as directional, not precise.</p>
           </div>
         </div>
       </div>
@@ -535,9 +529,10 @@
         <h2>Your next shift could already be billed correctly.</h2>
         <p class="section-sub" style="color:rgba(251,248,242,0.85); margin-bottom:32px;">Join the waitlist wherever you practice. BC is live today, Ontario and Alberta billing codes are already verified and ready to turn on next, and we're expanding from there.</p>
         <form class="waitlist-form" id="waitlist-form-bottom" method="post" action="#waitlist-form-bottom">
-          <input type="email" name="email" placeholder="you@deamedical.ca" required aria-label="Email address">
+          <input type="email" name="email" placeholder="you@deamedical.ca" required autocomplete="email" aria-label="Email address">
           <button type="submit">Request early access</button>
         </form>
+        <div class="form-note" style="color:var(--cream);">By submitting, you agree to receive pricing, onboarding and launch emails about early access from Escuro Productions Inc. (Vancouver, BC, Canada; <a href="/contact" style="color:var(--cream); text-decoration:underline;">contact details</a>), under our <a href="/terms" style="color:var(--cream); text-decoration:underline;">terms</a> and <a href="/privacy" style="color:var(--cream); text-decoration:underline;">privacy policy</a>. You can unsubscribe at any time.</div>
       </div>
       <div class="cta-recap reveal" aria-hidden="true">
         <div class="cta-recap-item">
@@ -559,7 +554,12 @@
 
 <footer>
   <div class="wrap" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; width:100%; align-items:center;">
-    <span>déa — Canadian medical billing, made clear.</span>
+    <span>déa, a product of Escuro Productions Inc. — Canadian medical billing, made clear.</span>
+    <nav aria-label="Legal and contact" style="display:flex; flex-wrap:wrap; gap:16px;">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/contact">Contact</a>
+    </nav>
   </div>
 </footer>
 
@@ -581,15 +581,29 @@
   }
 
   // Trust badges link to proof, not just a claim — each opens the FAQ item
-  // (or the stats band) that backs it up and scrolls it into view.
+  // that backs it up and scrolls it into view. We prevent the browser's own
+  // hash-jump (it has no idea about the sticky nav's height, and it also
+  // races the open-animation's layout shift, which can land you on a
+  // different FAQ item than the one that was just opened) and instead do
+  // the scroll ourselves once the item's own position is settled, relying
+  // on .faq-item's scroll-margin-top to clear the sticky nav.
   function openFaqAndScroll(e, answerId){
+    if (e && e.preventDefault) e.preventDefault();
     var target = document.getElementById(answerId);
-    if (target) {
-      var item = target.closest('.faq-item');
-      if (item && !item.classList.contains('open')) {
-        toggleFaq(item.querySelector('.faq-q'));
-      }
+    if (!target) return;
+    var item = target.closest('.faq-item');
+    if (!item) return;
+    if (!item.classList.contains('open')) {
+      toggleFaq(item.querySelector('.faq-q'));
     }
+    requestAnimationFrame(function(){
+      item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Move focus to the question we just opened, not just scroll to it:
+      // otherwise the next Tab continues from the trust badge the user
+      // clicked, which can jump straight back out of the FAQ.
+      var q = item.querySelector('.faq-q');
+      if (q && q.focus) q.focus({ preventScroll: true });
+    });
   }
   function faqKeydown(e, q){
     if (e.key === 'Enter' || e.key === ' '){
